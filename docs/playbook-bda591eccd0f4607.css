@@ -1,0 +1,220 @@
+.market-playbook {
+  --screen-ink: #143139;
+  --screen-muted: #496168;
+  --screen-rule: #d4e3e0;
+  --screen-accent: #11776f;
+  margin-block: 2.5rem;
+  color: var(--screen-ink);
+}
+.market-playbook h2,
+.market-playbook h3,
+.market-playbook p {
+  margin: 0;
+}
+.market-playbook p {
+  line-height: 1.6;
+  color: var(--screen-muted);
+}
+.market-playbook a {
+  color: #096b69;
+  text-underline-offset: 0.18em;
+}
+.market-playbook a:hover {
+  text-decoration: underline;
+}
+.screen-heading {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 21rem);
+  align-items: end;
+  margin-bottom: 1.25rem;
+}
+.screen-kicker,
+.screen-selector > span {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 650;
+  margin-bottom: 0.4rem;
+}
+.screen-kicker {
+  color: var(--screen-accent);
+}
+.market-playbook h2 {
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+.screen-heading p {
+  margin-top: 0.65rem;
+  max-width: 55ch;
+}
+.screen-selector select,
+.screen-row input[type="number"] {
+  padding: 0.6rem 0.7rem;
+  border: 1px solid #a7c0bb;
+  border-radius: 0.55rem;
+  background-color: white;
+  color: var(--screen-ink);
+  font: inherit;
+  height: 2.85rem;
+}
+.screen-selector select {
+  width: 100%;
+  padding-right: 2.1rem;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%233b5f61' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+}
+.screen-method {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--screen-rule);
+  border-radius: 0.8rem;
+  background: var(--screen-rule);
+  margin-bottom: 1.1rem;
+}
+.screen-method > div {
+  background: #f5f9f8;
+  padding: 1.35rem;
+}
+.market-playbook h3 {
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+}
+.screen-method p,
+.screen-method a {
+  display: block;
+  margin-top: 0.55rem;
+}
+.screen-method a {
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+.screen-gate {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  border: 1px solid var(--screen-rule);
+  border-radius: 0.85rem;
+  overflow: hidden;
+}
+.screen-requirements,
+.screen-decision {
+  padding: clamp(1rem, 2.4vw, 1.65rem);
+}
+.screen-requirements {
+  background: white;
+}
+.screen-requirements h3 {
+  margin-bottom: 0.6rem;
+}
+.screen-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--screen-rule);
+}
+.screen-row strong,
+.screen-row small {
+  display: block;
+}
+.screen-row small {
+  margin-top: 0.2rem;
+  font-size: 0.875rem;
+  color: var(--screen-muted);
+  line-height: 1.4;
+}
+.screen-row input[type="number"] {
+  width: 4.5rem;
+  flex-shrink: 0;
+  text-align: center;
+}
+.screen-row input[type="checkbox"] {
+  width: 1.35rem;
+  height: 1.35rem;
+  accent-color: var(--screen-accent);
+  flex-shrink: 0;
+}
+.screen-decision {
+  background: #173e42;
+  color: white;
+}
+.screen-decision > span {
+  display: block;
+  color: #cbe7df;
+  font-size: 0.875rem;
+}
+.screen-score {
+  display: block;
+  font-size: 2.8rem;
+  letter-spacing: -0.06em;
+  line-height: 1.4;
+}
+.screen-decision progress {
+  display: block;
+  width: 100%;
+  height: 0.4rem;
+  margin: 0.3rem 0 1.3rem;
+  border: 0;
+  border-radius: 1rem;
+  appearance: none;
+  overflow: hidden;
+  background: #446266;
+  color: #83d6be;
+  accent-color: #83d6be;
+}
+.screen-decision progress::-webkit-progress-bar {
+  background: #446266;
+}
+.screen-decision progress::-webkit-progress-value {
+  background: #83d6be;
+}
+.screen-decision progress::-moz-progress-bar {
+  background: #83d6be;
+}
+.screen-decision p {
+  color: #d2e5df;
+  margin-top: 0.6rem;
+}
+.screen-handoff {
+  margin-top: 1rem;
+  border-block: 1px solid var(--screen-rule);
+}
+.screen-handoff summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding: 1rem 0;
+}
+.screen-handoff p {
+  margin: 0 0 0.85rem;
+  max-width: 86ch;
+}
+@media (max-width: 760px) {
+  .screen-heading,
+  .screen-method,
+  .screen-gate {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .screen-heading {
+    gap: 1rem;
+  }
+}
+@media print {
+  .screen-decision,
+  .screen-method > div {
+    background: white;
+    color: black;
+  }
+  .screen-decision > span,
+  .screen-decision p {
+    color: black;
+  }
+  .screen-gate,
+  .screen-method {
+    break-inside: avoid;
+  }
+}

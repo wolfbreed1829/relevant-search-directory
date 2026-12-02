@@ -1,0 +1,2 @@
+# Serve the exact Trunk output used to compute subresource integrity hashes.
+docs/** -text
