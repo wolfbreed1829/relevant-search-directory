@@ -566,3 +566,140 @@
   .detail-wrap .dv-country-picker .dv-market-nav {grid-template-columns:repeat(3,minmax(0,1fr))}
   .detail-wrap .dv-country-picker .dv-market-nav a {font-size:.8rem;padding:.4rem;line-height:1.25}
 }
+
+/* Interactive listing, pilot decision, and investor brief. */
+.dv-product .dv-listing-layout {display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:stretch}
+.dv-product .dv-listing-sample,.dv-product .dv-contact-inspector {min-width:0;min-height:19rem}
+.dv-product .dv-listing-body,.dv-product .dv-contact-inspector {padding:clamp(1.1rem,2.3vw,1.8rem)}
+.dv-product .dv-sample-query {display:flex;align-items:center;gap:.7rem;padding:.85rem 1.1rem;border-bottom:1px solid #294458;background:#0c2130;color:#d8f0f7;font:500 .9rem/1.45 var(--atlas-face)}
+.dv-product .dv-sample-query span {position:relative;width:.85rem;height:.85rem;border:1.6px solid #6ed9db;border-radius:50%;margin-right:.1rem}
+.dv-product .dv-sample-query span::after {content:"";position:absolute;height:1.5px;width:.44rem;background:#6ed9db;right:-.29rem;bottom:-.12rem;transform:rotate(45deg)}
+.dv-product .dv-contact-inspector {border-left:1px solid #2b4c5c;background:linear-gradient(145deg,#0a202a,#0a1827)}
+:is(.dv-product,.dv-pilot,.dv-brief) .dv-micro {display:block;color:#78d8d6;font:600 .72rem/1.4 var(--atlas-mono,monospace);letter-spacing:.09em;text-transform:uppercase}
+.dv-product .dv-record-fields {margin:1rem 0 1.15rem}
+.dv-product .dv-record-fields>div {display:grid;grid-template-columns:minmax(6rem,.85fr) minmax(0,1.3fr);gap:.6rem;padding:.53rem 0;border-bottom:1px solid #29404e}
+.dv-product .dv-record-fields dt {font:500 .8rem/1.45 var(--atlas-face);color:#92a9ba}
+.dv-product .dv-record-fields dd {margin:0;color:#dae7f0;font-size:.9rem}
+.dv-product .dv-inspector-hint {border-top:1px solid #294553;margin-top:1rem;padding-top:.85rem;color:#a9c6d6}
+.dv-pilot .dv-pilot-head figure img {filter:none;object-position:center}
+.dv-pilot .dv-pilot-head figure::after {background:linear-gradient(90deg,rgba(10,24,32,.15),transparent 28%)}
+.dv-pilot .dv-pilot-decision>p {max-width:78ch;margin-bottom:1rem}
+.dv-pilot .dv-pilot-decision .dv-micro {margin-bottom:.3rem}
+.dv-brief .dv-brief-mast {display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:2px solid #ac8b47;padding-bottom:.65rem}
+.dv-brief .dv-brief-mast>span:last-child,.dv-brief .dv-brief-timeline>div>span {font:600 .72rem/1.4 var(--atlas-mono,monospace);letter-spacing:.045em;text-transform:uppercase}
+.dv-brief .dv-brief-hero {display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,.85fr);gap:1rem;align-items:stretch;margin:1.15rem 0 0}
+.dv-brief .dv-brief-hero>div {display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.dv-brief .dv-brief-hero h1,.dv-brief .dv-brief-title h2 {line-height:1.05;letter-spacing:-.052em;margin:.45rem 0 .5rem}
+.dv-brief .dv-brief-hero h1 {font:600 clamp(2.2rem,4.65vw,3.7rem)/1.02 "Space Grotesk",Arial,sans-serif;letter-spacing:-.055em}
+.dv-brief .dv-brief-hero img {display:block;width:100%;height:100%;max-height:15rem;min-height:9rem;object-fit:cover;object-position:center}
+.dv-brief .dv-brief-title {margin-top:1.15rem}
+.dv-brief .dv-brief-block {margin-top:1.2rem;border-top:1px solid var(--atlas-line,#304857);padding-top:1rem}
+.dv-brief .dv-brief-block h2 {margin:0 0 .45rem}
+.dv-brief .dv-brief-block p {margin:0}
+.dv-brief .dv-brief-section-name {margin-bottom:.65rem}
+.dv-brief .dv-brief-amounts,.dv-brief .dv-brief-timeline,.dv-brief .dv-brief-offers,.dv-brief .dv-envelope-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.dv-brief .dv-brief-amounts,.dv-brief .dv-brief-timeline,.dv-brief .dv-brief-offers,.dv-brief .dv-envelope-grid,.dv-brief .dv-brief-proof {border-top:1px solid #345160;border-left:1px solid #345160}
+.dv-brief :is(.dv-brief-amounts,.dv-brief-timeline,.dv-brief-offers,.dv-envelope-grid,.dv-brief-proof)>div {min-width:0;border-right:1px solid #345160;border-bottom:1px solid #345160;padding:.85rem}
+.dv-brief .dv-brief-amounts {margin:.6rem 0 .85rem}
+.dv-brief .dv-brief-amounts span,.dv-brief .dv-envelope-grid span {display:block;color:#acc3ce;font-size:.85rem}
+.dv-brief .dv-brief-amounts strong {display:block;font:600 clamp(1.6rem,3.15vw,2.65rem)/1.15 "Space Grotesk",Arial,sans-serif;letter-spacing:-.06em}
+.dv-brief .dv-brief-amounts>div:first-child {border-top:2px solid #d3ac5c;background:#092e35}
+.dv-brief .dv-funding-block>p+p {margin-top:.4rem}
+.dv-brief .dv-brief-offers b,.dv-brief .dv-brief-timeline h3 {display:block;margin:0 0 .35rem;font:600 1.04rem/1.3 "Space Grotesk",Arial,sans-serif}
+.dv-brief .dv-brief-offers p,.dv-brief .dv-brief-timeline p,.dv-brief .dv-brief-proof p {font-size:.9rem;line-height:1.5}
+.dv-brief .dv-brief-timeline {margin:.9rem 0 0}
+.dv-brief .dv-brief-timeline>div>span {display:block;margin-bottom:.4rem;color:#83d6d2}
+.dv-brief .dv-investor-receipt {border:1px solid #3a5a63;border-left:3px solid #d0a653;padding:.9rem 1rem;background:#0b2229}
+.dv-brief .dv-envelope-grid {margin:.65rem 0}
+.dv-brief .dv-envelope-grid>div {display:flex;justify-content:space-between;align-items:baseline;gap:.45rem;padding:.48rem .7rem}
+.dv-brief .dv-envelope-grid b {font:600 .91rem/1.25 "Space Grotesk",Arial,sans-serif}
+.dv-brief .dv-brief-proof {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:.5rem 0}
+.dv-brief .dv-brief-proof>div {padding:.55rem .75rem}
+.dv-brief .dv-fine {font-size:.82rem;line-height:1.45;color:#adbfcd}
+@media screen and (max-width:680px) {
+  .dv-product .dv-listing-layout,.dv-brief .dv-brief-hero,.dv-brief .dv-brief-timeline,.dv-brief .dv-brief-offers {grid-template-columns:1fr}
+  .dv-product .dv-listing-sample,.dv-product .dv-contact-inspector {min-height:0}
+  .dv-product .dv-contact-inspector {border-left:0;border-top:1px solid #2b4c5c}
+  .dv-brief .dv-brief-hero img {min-height:0;height:9rem}
+  .dv-brief .dv-brief-mast {align-items:flex-start;flex-direction:column;gap:.3rem}
+  .dv-brief .dv-brief-amounts,.dv-brief .dv-envelope-grid,.dv-brief .dv-brief-proof {grid-template-columns:1fr}
+  .dv-brief .dv-brief-amounts>div {display:flex;align-items:baseline;justify-content:space-between;gap:.6rem}
+  .dv-brief .dv-brief-amounts span {max-width:60%}
+}
+@media print {
+  .dv-brief {font:10pt/1.4 Inter,Arial,sans-serif!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .dv-brief .dv-brief-sheet {min-height:0!important}
+  .dv-brief .dv-brief-mast {padding:0 0 5pt;border-bottom:1.5pt solid #c6a25a;gap:6pt}
+  .dv-brief .dv-brief-mast .dv-eyebrow {width:auto;margin:0;padding:0;border:0;gap:4pt;font:650 8.1pt/1.3 "Space Grotesk",Arial,sans-serif;letter-spacing:.09em}
+  .dv-brief .dv-brief-mast>span:last-child,.dv-brief .dv-micro,.dv-brief .dv-brief-timeline>div>span {font:600 7.8pt/1.35 "Space Grotesk",Arial,sans-serif;letter-spacing:.075em}
+  .dv-brief .dv-micro,.dv-brief .dv-brief-timeline>div>span {color:#2d6367!important}
+  .dv-brief .dv-brief-hero {grid-template-columns:minmax(0,1.5fr) minmax(0,.83fr);gap:11pt;margin:11pt 0 2pt}
+  .dv-brief .dv-brief-hero img {min-height:0;max-height:none;height:115pt;align-self:center}
+  .dv-brief .dv-brief-hero h1 {margin:3pt 0 4pt;font:650 31pt/.99 "Space Grotesk",Arial,sans-serif;letter-spacing:-.055em}
+  .dv-brief .dv-brief-hero p,.dv-brief .dv-brief-title p {margin:2pt 0;font-size:10.1pt;line-height:1.38}
+  .dv-brief .dv-brief-block {padding:7pt 0 0;margin:8.5pt 0 0;border-top:1pt solid #b3c6c9}
+  .dv-brief .dv-brief-block h2 {margin:0 0 3pt;font:650 15.3pt/1.13 "Space Grotesk",Arial,sans-serif;letter-spacing:-.035em}
+  .dv-brief .dv-brief-block p {font:400 9.35pt/1.36 Inter,Arial,sans-serif;margin:0}
+  .dv-brief .dv-brief-section-name {margin:0}
+  .dv-brief .dv-brief-amounts {margin:5pt 0}
+  .dv-brief :is(.dv-brief-amounts,.dv-brief-offers,.dv-brief-timeline,.dv-brief-proof,.dv-envelope-grid) {border-color:#b4c8ca}
+  .dv-brief :is(.dv-brief-amounts,.dv-brief-offers,.dv-brief-timeline,.dv-brief-proof,.dv-envelope-grid)>div {border-color:#b4c8ca;padding:6pt}
+  .dv-brief .dv-brief-amounts>div:first-child {background:#e0eded;border-top:1.5pt solid #ae8b45}
+  .dv-brief .dv-brief-amounts span {font-size:8.3pt}
+  .dv-brief .dv-brief-amounts strong {font-size:22pt;margin-top:2pt}
+  .dv-brief .dv-funding-block>p+p {margin-top:3pt}
+  .dv-brief .dv-brief-callout {padding:4.5pt 6pt;background:#f0f4f3;border-left:2pt solid #507e7d;margin:4pt 0 0!important}
+  .dv-brief .dv-brief-offers b,.dv-brief .dv-brief-timeline h3 {font-size:10.5pt;margin:0 0 2pt}
+  .dv-brief .dv-brief-offers p,.dv-brief .dv-brief-timeline p,.dv-brief .dv-brief-proof p {font:400 8.8pt/1.35 Inter,Arial,sans-serif;margin:0}
+  .dv-brief .dv-brief-title {margin:10pt 0 0}
+  .dv-brief .dv-brief-title h2 {font:650 26pt/1.05 "Space Grotesk",Arial,sans-serif;letter-spacing:-.05em;margin:3pt 0}
+  .dv-brief .dv-brief-timeline {margin:5pt 0 0}
+  .dv-brief .dv-brief-timeline>div>span {margin-bottom:2pt}
+  .dv-brief .dv-investor-receipt {background:#eaf2f1;border:1pt solid #b5c9c9;border-left:2pt solid #b89a54;padding:6pt 8pt}
+  .dv-brief .dv-investor-receipt h2 {font-size:12pt}
+  .dv-brief .dv-envelope-grid,.dv-brief .dv-brief-proof {margin:4pt 0}
+  .dv-brief .dv-envelope-grid>div {padding:3pt 5pt}
+  .dv-brief .dv-envelope-grid span,.dv-brief .dv-envelope-grid b {font-size:8.7pt}
+  .dv-brief .dv-brief-proof>div {padding:3.2pt 5pt}
+  .dv-brief .dv-brief-proof a,.dv-brief .dv-brief-proof p {font-size:8.1pt;line-height:1.31}
+  .dv-brief .dv-brief-block .dv-fine {font-size:8pt;line-height:1.32}
+  .dv-brief .dv-page-number {font-size:7.7pt;margin-top:8pt;padding-top:4pt}
+}
+
+.dv-brief .dv-brief-action {margin-top:1rem;padding:.85rem 1rem;border:1px solid #45646d;border-left:3px solid #c5a259}
+.dv-brief .dv-brief-action h3 {margin:.2rem 0 .25rem}
+.dv-brief .dv-brief-action p {margin:.2rem 0}
+@media print {
+  .dv-brief .dv-brief-mast {padding-bottom:7pt}
+  .dv-brief .dv-brief-hero {margin-top:12pt}
+  .dv-brief .dv-brief-hero img {height:122pt}
+  .dv-brief .dv-brief-hero h1 {font-size:34pt}
+  .dv-brief .dv-brief-hero p,.dv-brief .dv-brief-title p {font-size:10.6pt}
+  .dv-brief .dv-brief-block {padding-top:8pt;margin-top:10pt}
+  .dv-brief .dv-brief-block h2 {font-size:16pt;margin-bottom:4pt}
+  .dv-brief .dv-brief-block p {font-size:10pt;line-height:1.4}
+  .dv-brief .dv-brief-offers p,.dv-brief .dv-brief-timeline p {font-size:9.4pt;line-height:1.4}
+  .dv-brief .dv-brief-amounts>div,.dv-brief .dv-brief-offers>div,.dv-brief .dv-brief-timeline>div {padding:7pt}
+  .dv-brief .dv-brief-block .dv-fine,.dv-brief .dv-brief-proof p {font-size:8.4pt;line-height:1.33}
+  .dv-brief .dv-brief-second .dv-investor-receipt {padding:6pt 8pt}
+  .dv-brief .dv-investor-receipt h2 {font-size:12.5pt}
+  .dv-brief .dv-brief-second .dv-brief-block {margin-top:7pt}
+  .dv-brief .dv-brief-action {margin:7pt 0 0;padding:5pt 7pt;border-color:#b6c8ca;border-left:2pt solid #b49653}
+  .dv-brief .dv-brief-action .dv-micro {display:none}
+  .dv-brief .dv-brief-action h3 {font:600 11pt/1.2 "Space Grotesk",Arial,sans-serif;margin:0}
+  .dv-brief .dv-brief-action p,.dv-brief .dv-brief-action a {font-size:8.4pt;line-height:1.3;margin:1pt 0}
+  .dv-brief .dv-page-number a {font-weight:650;text-decoration:underline}
+}
+
+@media print {
+  .dv-brief .dv-brief-action>a {display:none}
+  .dv-brief .dv-brief-first-decision {margin-top:8pt;background:#edf2f3}
+}
+
+.dv-brief .dv-brief-block .dv-brief-local-data {margin-top:.65rem;padding-left:.7rem;border-left:2px solid #527f85;font-size:.88rem}
+@media print {
+  .dv-brief .dv-brief-block .dv-brief-local-data {margin:4pt 0 0;padding-left:6pt;font-size:8.6pt;line-height:1.32}
+}
+@media print { .dv-brief .dv-brief-local-data a {font-size:inherit;line-height:inherit} }
+
+.district-view .dv-public-contact a {overflow-wrap:anywhere;font-size:inherit}

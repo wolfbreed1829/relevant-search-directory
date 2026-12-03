@@ -1,6 +1,10 @@
 use crate::finance::{assumptions, base_summary, current_summary, usd};
 use leptos::prelude::*;
 
+const MIAMI_QCEW: &str = "https://data.bls.gov/cew/data/api/2026/2/area/12086.csv";
+const QCEW_TRADES: &str =
+    "https://www.bls.gov/cew/classifications/industry/qcew-naics-hierarchy-crosswalk.htm";
+
 const BLS_WEB: &str =
     "https://www.bls.gov/ooh/computer-and-information-technology/web-developers.htm";
 const BLS_MARKETING: &str =
@@ -27,26 +31,37 @@ pub fn ProductModel() -> impl IntoView {
     let immediate = RwSignal::new(true);
     let preview = RwSignal::new(false);
     view! {
-        <article class="district-view">
-            <Intro label="Product model" title="Find a merchant who can do the work" text="Relevant Search Directory proposes city-and-service pages that help a customer find a local operator with the right coverage and availability. The pilot would trace each customer contact to a merchant and an outcome."/>
-            <section class="dv-group"><h2>"Try the proposed customer flow"</h2><p class="dv-sub">"Illustrative interaction · Miami plumbing"</p>
+        <article class="district-view dv-product">
+            <Intro label="Product model · proposed" title="Who can fix a leaking sink in Miami today?" text="A homeowner needs a plumber who serves their neighborhood and can answer now. Relevant Search Directory would let them check those details before calling. The merchant’s reply tells the team whether the match worked."/>
+            <section class="dv-group"><h2>"Try the proposed listing"</h2><p class="dv-sub">"Interactive example · Miami plumbing"</p>
                 <div class="dv-interactive">
                     <div class="dv-switches" role="group" aria-label="Choose a service window">
                         <button type="button" class:chosen=move||immediate.get() aria-pressed=move||immediate.get().to_string() on:click=move |_|{immediate.set(true);preview.set(false); }>"Help today"</button>
                         <button type="button" class:chosen=move||!immediate.get() aria-pressed=move||(!immediate.get()).to_string() on:click=move |_|{immediate.set(false);preview.set(false); }>"Scheduled work"</button>
                     </div>
-                    <div class="dv-step" aria-live="polite"><div><span class="dv-label dv-illustrative">"Example listing"</span><h3>{move|| if immediate.get() {"Same-day plumbing repair"}else{"Scheduled plumbing visit"}}</h3>
-                        <p>{move|| if immediate.get() {"A homeowner needs a leak repaired today. A useful result would confirm the service area, dispatch availability and a way to reach the operator."}else{"A homeowner is planning a fixture replacement. A useful result would show the work the merchant accepts, the appointment window and the information needed for a quote."}}</p>
-                        <button type="button" class="dv-primary" on:click=move |_|preview.set(true)>"Preview contact record"</button></div>
-                        <aside><b>{move||if preview.get() {"Illustrative contact record"}else{"What the operator checks"}}</b>
-                        <p>{move||match (preview.get(),immediate.get()) {
-                            (true,true)=>"Miami · plumbing · same-day repair · paid-search example · call disposition pending. A merchant would confirm service fit before the inquiry qualifies.",
-                            (true,false)=>"Miami · plumbing · scheduled work · organic-search example · quote disposition pending. A merchant would confirm scope before the inquiry qualifies.",
-                            (false,_)=>"Before a listing goes into a campaign, the team would check hours, service boundaries, permission to publish and the merchant’s contact route.",
-                        }}</p></aside></div>
+                    <div class="dv-listing-layout">
+                    <div class="dv-listing-sample"><div class="dv-sample-query"><span aria-hidden="true"></span>{move||if immediate.get() {"plumber open now in Miami"}else{"fixture replacement in Miami"}}</div>
+                        <div class="dv-listing-body"><span class="dv-micro">"Sample listing · Miami, Florida"</span><h3>{move||if immediate.get() {"Same-day plumbing repair"}else{"Scheduled plumbing visit"}}</h3>
+                        <dl class="dv-record-fields">
+                            <div><dt>"Service area"</dt><dd>"Miami · Brickell"</dd></div>
+                            <div><dt>"Service requested"</dt><dd>{move||if immediate.get() {"Repair a leaking sink"}else{"Replace a kitchen faucet"}}</dd></div>
+                            <div><dt>"Availability"</dt><dd>{move||if immediate.get() {"Ask dispatch about today"}else{"Confirm an appointment window"}}</dd></div>
+                        </dl><button type="button" class="dv-primary" on:click=move |_|preview.set(true)>{move||if immediate.get() {"Simulate a call"}else{"Simulate a quote request"}}</button></div></div>
+                        <aside class="dv-contact-inspector" aria-live="polite"><span class="dv-micro">"Operator view"</span>
+                            <h3>{move||if preview.get() {"Sample inquiry record"}else{"Before the first contact"}}</h3>
+                            {move||if preview.get() {view!{
+                              <dl class="dv-record-fields"><div><dt>"Source"</dt><dd>{if immediate.get() {"Paid search · call"}else{"Organic search · quote request"}}</dd></div>
+                              <div><dt>"Service fit"</dt><dd>"Awaiting merchant reply"</dd></div><div><dt>"Outcome"</dt><dd>"Booking unconfirmed"</dd></div></dl>
+                              <p>"A distinct, local request for work the merchant serves can qualify. A booking requires a separate merchant confirmation."</p>
+                            }.into_any()}else{view!{
+                              <p>"The team would ask the merchant to confirm hours, service radius, permission to publish and who answers customer requests."</p>
+                              <p class="dv-inspector-hint">"Try the contact button to see the fields the pilot would capture."</p>
+                            }.into_any()}}
+                        </aside>
+                    </div>
                 </div>
             </section>
-            <section class="dv-group"><h2>"How merchants could participate"</h2><div class="dv-grid-three">
+            <section class="dv-group"><h2>"How a merchant participates"</h2><div class="dv-grid-three">
                 <div class="dv-card"><span class="dv-label">"Founder-confirmed launch offer"</span><h3>"Basic business listing"</h3><strong class="dv-number">"Free"<small>{format!(" / months 1–{}",cfg.free_listing_months)}</small></strong><p>"A business can opt in with its service area, hours and contact route. Both paid offers are optional. The founder has yet to set basic listing terms after the free launch period."</p></div>
                 <div class="dv-card"><span class="dv-label dv-proposed">"Proposed"</span><h3>"Sponsored positions"</h3><strong class="dv-number">{usd(prices.iter().sum())}<small>"/ sold-out month"</small></strong><p>{format!("In one marketed city and category, fixed monthly positions would cost {}, {} and {} for first, second and third. A merchant can opt in from month one when the category is actively marketed. Each position sells once per calendar month.",usd(prices[0]),usd(prices[1]),usd(prices[2]))}</p><a class="dv-link" href="#/economics">"Test the economics"</a></div>
                 <div class="dv-card"><span class="dv-label">"Founder-supplied price"</span><h3>"Website and active marketing"</h3><strong class="dv-number">{usd(cfg.website_package_price)}<small>"/ month"</small></strong><p>"Available from month one to merchants with a free listing or any sponsored rank. Count its fee and delivery cost separately. The founder must confirm the website scope, marketing deliverables and contract."</p></div>
@@ -133,6 +148,41 @@ const PHASES: [(&str, &str, &str, &str, &str); 3] = [
 ];
 
 #[component]
+fn PilotDecision() -> impl IntoView {
+    let selection = RwSignal::new(0usize);
+    let choices = [
+        (
+            "Test a second category",
+            "Release a limited follow-up test",
+            "A dated roster shows current listings. Distinct local inquiries reach those businesses, merchants respond, and paid-search inquiry cost stays inside the limit set before launch.",
+            "Authorize a single city-category with its own budget. Keep the Miami cohort separate so the team can compare results.",
+        ),
+        (
+            "Extend the pilot",
+            "Resolve gaps in the evidence",
+            "Merchants opt in, but too few inquiries have a confirmed outcome. The team cannot yet tell whether the problem is demand, contact routing or missing responses.",
+            "Recheck phone and quote routes, follow up with merchants and repeat the same bounded test before opening another market.",
+        ),
+        (
+            "Pause paid search",
+            "Protect the remaining budget",
+            "Clicks repeatedly exceed the agreed inquiry-cost limit, or verified merchants cannot serve the requests that arrive.",
+            "Stop the affected keywords. Keep organic tracking and merchant verification running while the team corrects coverage and service intent.",
+        ),
+    ];
+    view! {
+        <section class="dv-group dv-pilot-decision"><span class="dv-micro">"Investor review · day 90"</span><h2>"What would justify the next dollar?"</h2>
+            <p>"The founder’s proposed review includes a dated listing roster, source-tagged inquiry records, merchant replies and actual spend against the pilot cap. Select a possible decision to inspect the evidence behind it."</p>
+            <div class="dv-interactive"><div class="dv-switches" role="group" aria-label="Possible day-90 decisions">
+            {choices.iter().enumerate().map(|(i,(name,..))|view!{<button type="button" class:chosen=move||selection.get()==i aria-pressed=move||(selection.get()==i).to_string() on:click=move |_|selection.set(i)>{*name}</button>}).collect_view()}</div>
+            <div class="dv-step" aria-live="polite">{move||{let (_,title,evidence,decision)=choices[selection.get()];view!{
+                <div><span class="dv-micro">"Evidence pattern"</span><h3>{title}</h3><p>{evidence}</p></div><aside><b>"Spending decision"</b><p>{decision}</p></aside>
+            }}}</div></div>
+        </section>
+    }
+}
+
+#[component]
 pub fn MiamiPilot() -> impl IntoView {
     let summary = base_summary();
     let media = allocation("us-media", 1);
@@ -146,10 +196,11 @@ pub fn MiamiPilot() -> impl IntoView {
         format!("Monthly media cap · M{}–{}", media.start, last_pilot_month)
     };
     view! {
-        <article class="district-view">
-            <div class="dv-pilot-head"><Intro label="Miami pilot" title="Can free listings attract qualified inquiries?" text="Start with Miami plumbers. In 90 days, measure how many merchants opt in, keep accurate listings and respond when homeowners ask for help. Continue those checks throughout the six-month free launch."/><figure><img src="./assets/miami.webp" alt="Aerial view of the Miami waterfront" width="360" height="240"/></figure></div>
+        <article class="district-view dv-pilot">
+            <div class="dv-pilot-head"><Intro label="Miami pilot · proposed" title="From a leaking sink to an answered call" text="Start with one trade in one city. Can a roster of verified Miami plumbers produce real inquiries at a cost the business can sustain? The proposed pilot gives investors a spending decision in 90 days."/><figure><img src="./assets/miami-service.webp" alt="" width="480" height="320"/></figure></div>
             <div class="dv-stat-strip"><div><span>"Test period"</span><strong>"90 days"</strong></div><div><span>"Base pilot spend cap"</span><strong>{usd(summary.pilot_spend)}</strong></div><div><span>{media_window}</span><strong>{usd(if active {media.monthly_usd} else {0.0})}</strong></div></div>
             <CustomerJourney/>
+            <PilotDecision/>
             <div class="dv-note"><b>"An optional merchant purchase. "</b>{format!("A Miami plumber buying second position at {} can also choose the founder’s {} monthly website and active marketing package. Together they cost {} for that month. A basic listing is free during the first six months. Neither purchase is required.",usd(assumptions().rank_prices[1]),usd(assumptions().website_package_price),usd(assumptions().rank_prices[1]+assumptions().website_package_price))}</div>
             <section class="dv-group"><h2>"Two acquisition programs"</h2><div class="dv-grid-two">
                 <div class="dv-card"><span class="dv-label">"Consumer demand"</span><h3>"Acquire a qualified inquiry"</h3><p>"Local search ads reach households looking for help. Compare paid and organic cohorts on landing-page visits, contact rate and validated local requests."</p><div class="dv-equation">"Consumer cost per qualified inquiry = paid media spend ÷ unique paid qualified inquiries"</div></div>
@@ -556,12 +607,12 @@ const FOUNDER_INPUTS: [(&str, &str); 6] = [
         "Set basic listing terms after the six-month launch. Approve paid opt-in and rank eligibility, monthly ownership, auction rules, invoice currency and the website package’s deliverables, service cost and contract.",
     ),
     (
-        "Pilot and investor contact",
-        "Set thresholds for active verified coverage, inquiry cost and merchant response. Define renewal eligibility for paid customers and confirm an investor contact.",
+        "Pilot decision thresholds",
+        "Set thresholds for active verified coverage, inquiry cost and merchant response. Define renewal eligibility for paid customers.",
     ),
 ];
 
-fn configured_recipient() -> Option<String> {
+pub(crate) fn configured_recipient() -> Option<String> {
     let recipient = assumptions().investor_inquiry_recipient.as_deref()?.trim();
     let (name, domain) = recipient.split_once('@')?;
     let valid = !name.is_empty()
@@ -586,6 +637,11 @@ fn encoded(value: &str) -> String {
     out
 }
 
+fn investor_email(address: String) -> impl IntoView {
+    let href = format!("mailto:{address}");
+    view! { <p class="dv-public-contact">"Investor contact · "<a class="dv-link" href=href>{address}</a></p> }
+}
+
 #[component]
 fn Inquiry() -> impl IntoView {
     let topic = RwSignal::new("Pilot diligence".to_owned());
@@ -595,7 +651,8 @@ fn Inquiry() -> impl IntoView {
     let configured = recipient.is_some();
     view! {
         <section class="dv-group dv-inquiry"><span class="dv-label">{if configured{"Founder contact configured"}else{"Preview mode"}}</span><h2>"Investor inquiries"</h2>
-        <p>{if configured{"Choose a topic and prepare an email for the founder."}else{"Prepare a sample inquiry. Delivery will be enabled when the founder confirms an investor contact."}}</p>
+        <p>{if configured{"Choose a topic and prepare an email for the founder."}else{"Choose a topic and preview your inquiry here."}}</p>
+        {recipient.clone().map(investor_email)}
         <div class="dv-form"><label>"Topic"<select aria-label="Topic" on:change=move|e|{topic.set(event_target_value(&e));preview.set(false);}><option>"Pilot diligence"</option><option>"Capital plan"</option><option>"Market expansion"</option><option>"Founder meeting"</option></select></label>
         <label>"Your question"<textarea rows="3" placeholder="What would you like to review with the founder?" on:input=move|e|{message.set(event_target_value(&e));preview.set(false);}></textarea></label></div>
         <button class="dv-primary" type="button" on:click=move |_|preview.set(true)>"Preview inquiry"</button>
@@ -614,8 +671,9 @@ fn Inquiry() -> impl IntoView {
 #[component]
 pub fn Evidence() -> impl IntoView {
     view! {
-        <article class="district-view"><Intro label="Evidence" title="Sources and assumptions" text="Review the primary sources behind four market candidates, the founder’s commercial proposal and the assumptions behind the cash plan. Registry growth informs the shortlist. Verified listing coverage, qualified inquiries and merchant responses guide the initial city tests."/>
+        <article class="district-view"><Intro label="Evidence" title="Sources and assumptions" text="Review the Miami pilot’s local supply data, the primary sources behind four international candidates, the founder’s commercial proposal and the assumptions behind the cash plan. Registry growth informs the shortlist. Verified listing coverage, qualified inquiries and merchant responses guide the initial city tests."/>
             <section class="dv-register" aria-label="Evidence register">
+                <div><span class="dv-label dv-verified">"Verified local data"</span><section><h2>"Miami-Dade County · 870 private establishments"</h2><p class="dv-sub">"US Bureau of Labor Statistics · Q2 2026"</p><p>"The county reported 870 private establishments in residential plumbing, heating and air-conditioning contracting. The pilot must identify operators who actually offer plumbing repairs, serve the chosen neighborhoods and will join the directory."</p><div class="dv-inline-links"><SourceLink href=MIAMI_QCEW>"QCEW county data · CSV"</SourceLink><SourceLink href=QCEW_TRADES>"Industry definition · 238221"</SourceLink></div></section></div>
                 {GROWTH_SIGNALS.iter().map(|item|view!{<div><span class="dv-label dv-verified">"Verified market data"</span><section><h2>{item.name}" · "{item.metric}</h2><p class="dv-sub">{item.period}</p><p>{item.finding}" "{item.scope}</p><SourceLink href=item.url>{item.publisher}</SourceLink></section></div>}).collect_view()}
                 <div><span class="dv-label">"Founder-supplied"</span><section><h2>"Operating location and commercial intent"</h2><p>"The founder is based in India and seeks funding for a global directory under the Relevant Search Directory brand. The founder set a total investment cap of "{usd(assumptions().investment_cap)}" and proposes a US-based growth team. The United States and Canada are the first proposed customer markets. Basic listings are free for launch months 1–"{assumptions().free_listing_months}". Merchants can opt into sponsored positions in actively marketed categories or the independent "{usd(assumptions().website_package_price)}" monthly website and active marketing package from month one. Basic listing terms after the launch period are open."</p></section></div>
                 <div><span class="dv-label dv-proposed">"Proposed"</span><section><h2>"Monthly inventory and market entry"</h2><p>"Three positions per marketed city-category, fixed launch prices, later auctions, the team design and market gates describe planned operations. Nine additional countries are conditional discovery candidates. Local operating partners, quotes and customer demand require validation in each."</p><a class="dv-link" href="#/markets">"Review the market plans"</a></section></div>
@@ -632,42 +690,67 @@ pub fn Evidence() -> impl IntoView {
 pub fn InvestorBrief() -> impl IntoView {
     let cfg = assumptions();
     let prices = cfg.rank_prices;
+    let evidence = [
+        (
+            "Dubai Chambers",
+            "Dubai chamber membership rose 13.2% in 2025.",
+        ),
+        (
+            "Singapore ACRA",
+            "The live register grew by 1,756 entities in October 2026.",
+        ),
+        (
+            "Egypt investment ministry",
+            "H1 2026 company formations rose about 20% year over year.",
+        ),
+        (
+            "Saudi commerce ministry",
+            "Individual establishments grew 18% over five years through Q2 2026.",
+        ),
+    ];
     view! {
         <article class="district-view dv-brief">
             <div class="dv-print-tools"><a class="dv-link" href="#/refer">"Refer an investor"</a><a class="dv-link" href="./assets/investor-brief.pdf" download="Relevant-Search-Directory-Investor-Brief.pdf">"Download base-case PDF"</a><button type="button" class="dv-primary" on:click=move |_|{if let Some(w)=web_sys::window(){let _=w.print();}}>"Print or save PDF"</button></div>
             <section class="dv-brief-sheet">
-                <Intro label="Relevant Search Directory · Investor brief" title="A global plan for local search" text="The founder in India seeks capital for a proposed US-based team to verify business listings and connect local customers to merchants. Relevant Search Directory’s first wave covers the United States and Canada."/>
-                <div class="dv-stat-strip"><div><span>"Investment requested"</span><strong>{move||usd(current_summary().investment_request())}</strong></div><div><span>"Funded runway"</span><strong>{move||format!("{} months",current_summary().funded_runway())}</strong></div><div><span>"First decision"</span><strong>"Day 90"</strong></div></div>
-                <h2>"The proposed product"</h2><p>"Relevant Search Directory would help a customer find a local merchant that can take the job. Basic listings are free in launch months 1–"{cfg.free_listing_months}". Verify hours, service areas and contact routes with merchants. Subsequent basic listing terms are undecided."</p>
-                <h2>"What the investment buys"</h2><p>{move||{let s=current_summary();format!("The illustrative {} plan allocates {} over twelve months, including {} for the first 90 days. The minimum reserve is {}. Opening cash and expected collections reduce the initial funding need.",crate::finance::current_scenario(),usd(s.total_spend),usd(s.pilot_spend),usd(s.reserve))}}</p>
-                <p>"The proposed US team would cover technical SEO, listing verification, paid acquisition and editorial work on fractional contracts. Other lines fund campaigns, measurement, merchant onboarding, overseas local partners and one contingency allowance. The founder would approve each market release."</p>
-                {move||(crate::finance::current_scenario()=="Base").then(||view!{<p>{format!("The published base schedule funds the editor in {}, local content production in {} and US paid media in {}.",allocation("editor",1).window(),allocation("content",1).window(),allocation("us-media",1).window())}</p>})}
-                <p class="dv-brief-callout"><strong>{format!("The founder caps total investment at {}. ",usd(cfg.investment_cap))}</strong>{move||{let s=current_summary();if s.unfunded_amount()>0.0 {
-                    format!("The selected scenario requires {} including reserve. Its capped request leaves {} unfunded. Defer spending or secure collections before release. The instrument and terms await agreement.",usd(s.funding_gap),usd(s.unfunded_amount()))
-                }else{format!("The selected request covers the modeled need and preserves the reserve for {} full months. The instrument and terms await agreement.",s.reserve_runway())}}}</p>
-                <h2>"How a city-category earns revenue"</h2><p>{format!("Offer three sponsored positions per actively marketed category, city and calendar month at {}, {} and {} in USD. Selling all three produces {} monthly. Each position can be sold once for that month. Merchants can opt in from month one in actively marketed categories.",usd(prices[0]),usd(prices[1]),usd(prices[2]),usd(prices.iter().sum()))}</p>
-                <p>{format!("The independent {} monthly website and active marketing package is available from month one, including to free listings. Measure its delivery cost separately.",usd(cfg.website_package_price))}</p>
-                <p>"Compare paid-search cost per qualified inquiry with outreach cost per verified opt-in. For paid buyers, measure attributed jobs, cash collected and renewals when the paid term expires."</p>
-                <div class="dv-page-number"><span>"Relevant Search Directory Investment Atlas"</span><span>"Investor brief · 1 / 2"</span></div>
+                <div class="dv-brief-mast"><span class="dv-eyebrow">"Relevant Search Directory"</span><span>"Investor brief · "{crate::finance::current_scenario}" case"</span></div>
+                <header class="dv-brief-hero"><div><span class="dv-micro">"Proposed launch · Miami plumbing"</span><h1>"Which plumber can take the job?"</h1><p>"A Miami homeowner has a leaking sink. Search can return a list of plumbers. The harder question is who serves that address, answers the phone and can take the repair today."</p></div><img src="./assets/miami-service.webp" width="400" height="285" alt="Illustrative scene of a service worker beside a van"/></header>
+                <section class="dv-brief-block"><h2>"The business proposition"</h2><p>"Relevant Search Directory would verify each merchant’s hours, service area and contact route, then trace a customer’s call or quote request to a merchant reply. Local businesses could buy a sponsored position in a category the team actively markets."</p><p class="dv-brief-local-data"><b>"Local evidence · "</b>"Miami-Dade County had 870 private residential plumbing, heating and air-conditioning establishments in Q2 2026. The pilot must verify which serve local plumbing customers and will participate. "<SourceLink href=MIAMI_QCEW>"BLS county data"</SourceLink></p></section>
+                <section class="dv-brief-block dv-funding-block"><div class="dv-brief-section-name"><span class="dv-micro">"Illustrative operating plan · USD"</span><h2>"What the investment funds"</h2></div>
+                    <div class="dv-brief-amounts">
+                        <div><span>"Investment requested"</span><strong>{move||usd(current_summary().investment_request())}</strong></div>
+                        <div><span>"12-month operating spend"</span><strong>{move||usd(current_summary().total_spend)}</strong></div>
+                        <div><span>"Minimum cash reserve"</span><strong>{move||usd(current_summary().reserve)}</strong></div>
+                    </div>
+                    <p>{move||format!("The first 90 days account for {} of operating spend. The founder in India would direct a proposed US contractor team covering search, paid acquisition, listings and editorial work.",usd(current_summary().pilot_spend))}</p>
+                    {move||(crate::finance::current_scenario()=="Base").then(||view!{<p>{format!("The base plan funds the editor in {}, local content in {} and US media in {}.",allocation("editor",1).window(),allocation("content",1).window(),allocation("us-media",1).window())}</p>})}
+                    <p class="dv-brief-callout"><strong>{format!("The founder caps total investment at {}. ",usd(cfg.investment_cap))}</strong>{move||{let s=current_summary();if s.unfunded_amount()>0.0 {
+                        format!("This scenario requires {} including reserve, leaving {} unfunded. Defer spending or collect revenue before release.",usd(s.funding_gap),usd(s.unfunded_amount()))
+                    }else{format!("The modeled request preserves the reserve for {} full months. Financing instrument and terms await agreement.",s.reserve_runway())}}}</p>
+                </section>
+                <section class="dv-brief-block"><h2>"How merchants participate"</h2><div class="dv-brief-offers">
+                    <div><b>"Free basic listing"</b><p>{format!("Launch months 1–{} cover a merchant’s basic listing. Subsequent terms are open.",cfg.free_listing_months)}</p></div>
+                    <div><b>"Sponsored position"</b><p>{format!("From month one in an actively marketed city-category. Proposed ranks are {}, {} and {} per month, or {} when sold out.",usd(prices[0]),usd(prices[1]),usd(prices[2]),usd(prices.iter().sum()))}</p></div>
+                    <div><b>"Website and active marketing"</b><p>{format!("An independent {} monthly service from month one, available with any rank or a free listing. Delivery scope awaits confirmation.",usd(cfg.website_package_price))}</p></div>
+                </div></section>
+                <div class="dv-brief-action dv-brief-first-decision"><span class="dv-micro">"First investment decision"</span><h3>"Day 90 · release, extend or pause"</h3><p>"Review verified listing coverage, qualified inquiries, merchant replies and actual costs. The founder can release a second test, extend Miami to fill evidence gaps, or pause paid search."</p></div>
+                <div class="dv-page-number"><a href="https://wolfbreed1829.github.io/relevant-search-directory/#/investor">"Open the interactive investor atlas"</a><span>"Investment proposal · 1 / 2"</span></div>
             </section>
-            <section class="dv-brief-sheet dv-brief-second"><span class="dv-eyebrow">"Relevant Search Directory · Investor brief"</span><h2>"Decisions before expansion"</h2>
-                <div class="dv-brief-rows">
-                    <div><b>"Days 1–30"<small>"Miami baseline"</small></b><p>"Record free listing opt-ins. Verify hours, service areas and contact routes. Reconcile a test call and quote request."</p></div>
-                    <div><b>"Days 31–60"<small>"Bounded acquisition"</small></b><p>"Run paid and organic cohorts. Check qualified inquiries, cost per inquiry, merchant responses and booked work."</p></div>
-                    <div><b>"Days 61–90"<small>"Traction review"</small></b><p>"Review verified, up-to-date listings, qualified inquiries and merchant engagement. Track any paid opt-ins and eligible renewals separately."</p></div>
+            <section class="dv-brief-sheet dv-brief-second">
+                <div class="dv-brief-mast"><span class="dv-eyebrow">"Relevant Search Directory"</span><span>"Investor brief · pilot diligence"</span></div>
+                <header class="dv-brief-title"><span class="dv-micro">"Proposed day-90 decision"</span><h2>"What would justify a second test?"</h2><p>"Release one further city-category only if current listings can serve the demand, qualified inquiries stay inside an agreed cost ceiling and merchants respond. Set the thresholds before spending."</p></header>
+                <div class="dv-brief-timeline">
+                    <div><span>"Days 1–30"</span><h3>"Verify supply"</h3><p>"Capture merchant opt-ins, last-checked hours, service radius and working contact routes."</p></div>
+                    <div><span>"Days 31–60"</span><h3>"Trace demand"</h3><p>"Run bounded paid and organic cohorts. Record unique qualified inquiries and merchant replies."</p></div>
+                    <div><span>"Days 61–90"</span><h3>"Decide on spend"</h3><p>"Compare actual costs, answered inquiries and booked jobs. Repeat an inconclusive test or pause costly terms."</p></div>
                 </div>
-                <h2>"First wave · United States and Canada"</h2>
-                <p>{format!("Start with Miami plumbing. A second US city-category uses the remaining US envelope. The Canadian base test includes {} for media and {} for local validation. Release each city test against verified supply, inquiry quality and merchant response.",base_line_total("ca-media"),base_line_total("ca-local"))}</p>
-                <h2>"Nine conditional expansion options"</h2><p>"The base plan assigns these countries zero spend. Each optional USD envelope covers one market test. Funding must fit the total investment cap or come from actual collections."</p>
-                <div class="dv-brief-rows">
-                    <div><b>"Europe and Asia Pacific"</b><p>{format!("United Kingdom {} · Germany {} · India {} · Australia {}. Test trade coverage, local service language and staffed contact hours.",optional_envelope("uk"),optional_envelope("de"),optional_envelope("in"),optional_envelope("au"))}</p></div>
-                    <div><b>"South America"</b><p>{format!("Brazil {}. Confirm distinct operators, neighborhood service coverage and local payment before testing a paid category.",optional_envelope("br"))}</p></div>
-                    <div><b>"Growth-market tests"</b><p>{format!("United Arab Emirates {} · Singapore {} · Egypt {} · Saudi Arabia {}. Registry evidence supports discovery. Local service demand and paid retention still require pilot data.",optional_envelope("ae"),optional_envelope("sg"),optional_envelope("eg"),optional_envelope("sa"))}</p></div>
-                </div>
-                <h2>"Evidence still needed"</h2><p>"Confirm the entity, founder biography, launch domain, product readiness, contracts and investor contact. Obtain listing and inquiry records, receipts, any eligible renewals, US and local quotes, and market release thresholds."</p>
-                <div class="dv-brief-sources"><h3>"Primary market evidence"</h3><p>"Dubai chamber membership rose 13.2% in 2025. Singapore’s live registry gained 1,756 entities in October 2026. Egypt’s H1 2026 formations grew about 20% year over year. Saudi individual establishments grew 18% in the five years through Q2 2026. Each figure measures its publisher’s population."</p>
-                    <div class="dv-inline-links">{GROWTH_SIGNALS.iter().zip(["Dubai Chambers","Singapore ACRA","Egypt investment ministry","Saudi commerce ministry"]).map(|(item,label)|view!{<SourceLink href=item.url>{label}</SourceLink>}).collect_view()}</div></div>
-                <div class="dv-page-number"><span>"Relevant Search Directory Investment Atlas"</span><span>"Investor brief · 2 / 2"</span></div>
+                <section class="dv-brief-block dv-investor-receipt"><h2>"What the investor would receive"</h2><p>"A dated merchant roster showing opt-ins and current listings, a source-tagged inquiry log with merchant outcomes, and actual spend against the cap. A separate paid cohort would report purchases, cash collected and renewals among eligible buyers."</p></section>
+                <section class="dv-brief-block"><h2>"One pilot, eleven country plans"</h2><p>{format!("The United States and Canada form the first wave. Tampa HVAC is a possible US replication. The Canadian base test allocates {} for media and {} for local validation. Nine optional discovery tests have zero base spend.",base_line_total("ca-media"),base_line_total("ca-local"))}</p>
+                    <div class="dv-envelope-grid">{[("United Kingdom","uk"),("Germany","de"),("India","in"),("Australia","au"),("Brazil","br"),("United Arab Emirates","ae"),("Singapore","sg"),("Egypt","eg"),("Saudi Arabia","sa")].into_iter().map(|(name,id)|view!{<div><span>{name}</span><b>{optional_envelope(id)}</b></div>}).collect_view()}</div>
+                    <p class="dv-fine">"Each proposed test covers local media, verification and merchant outreach. The founder would authorize markets individually within the cap or against actual collections."</p></section>
+                <section class="dv-brief-block dv-source-block"><h2>"Verified context for market selection"</h2><div class="dv-brief-proof">{GROWTH_SIGNALS.iter().zip(evidence).map(|(item,(label,metric))|view!{<div><SourceLink href=item.url>{label}</SourceLink><p>{metric}</p></div>}).collect_view()}</div>
+                <p class="dv-fine">"These public figures measure chamber members or registered businesses. The founder still needs to document product readiness, merchant demand, contractor quotes and investment terms."</p></section>
+                <div class="dv-brief-action"><span class="dv-micro">"Investor discussion"</span><h3>"Review the pilot before committing capital"</h3><p>"Request the proposed spending schedule, agree the day-90 thresholds and review the financing terms with the founder."</p>{configured_recipient().map(investor_email)}<a class="dv-link" href="https://wolfbreed1829.github.io/relevant-search-directory/#/conversation">"Open the investor discussion"</a></div>
+                <div class="dv-page-number"><a href="https://wolfbreed1829.github.io/relevant-search-directory/#/conversation">"Discuss the pilot with the founder"</a><span>"Pilot and evidence · 2 / 2"</span></div>
             </section>
         </article>
     }

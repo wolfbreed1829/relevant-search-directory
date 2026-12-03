@@ -123,12 +123,12 @@ pub(crate) fn has_market(slug: &str) -> bool {
 }
 
 #[component]
-fn GlobalMap() -> impl IntoView {
+pub(crate) fn GlobalMap() -> impl IntoView {
     view! {
         <div class="world-frame global-board">
             <div class="globe-heading"><span><Icon name="globe"/>"Global market index"</span><a href="#/markets">"Compare plans"</a></div>
             <div class="world-picture">
-                <img src="assets/world-markets.webp" fetchpriority="high" alt="World map with the Miami pilot in southeast Florida and candidate cities across five continents."/>
+                <img src="assets/world-markets.webp" loading="lazy" width="2400" height="1200" alt="World map with the Miami pilot in southeast Florida and candidate cities across five continents."/>
                 <nav class="world-pins" aria-label="Pilot and candidate cities">
                     {MARKETS.iter().enumerate().map(|(i,m)|{
                         let (x, y) = m.position;
@@ -152,35 +152,6 @@ fn GlobalMap() -> impl IntoView {
 }
 
 #[component]
-pub fn Overview() -> impl IntoView {
-    let cap = usd(assumptions().investment_cap);
-    let price = usd(assumptions().website_package_price);
-    view! {
-        <section class="entrance" aria-labelledby="entrance-title">
-            <div class="entrance-grid" aria-hidden="true"></div>
-            <div class="wrap entrance-inner">
-                <div class="entry-panels">
-                    <div class="entrance-copy">
-                        <div class="technical-kicker"><i></i>"Global markets / Investor presentation"</div>
-                        <h1 id="entrance-title"><span class="name-line">"Relevant Search Directory"</span><em>"Investment"</em><span>"Atlas"</span></h1>
-                        <p>{format!("A proposed directory for finding local businesses that are open. Starting in Miami, the founder in India plans to fund a US-based team to recruit businesses with free listings for the first {} months. Businesses can also buy sponsored placement or a website and active marketing.",assumptions().free_listing_months)}</p>
-                        <div class="entrance-buttons"><a class="enter-atlas" href="#/atlas"><Icon name="map"/>"Enter the atlas"</a><a class="enter-guide" href="#/guide/product-model"><Icon name="play"/>"Follow the investment case"</a></div>
-                        <div class="entrance-links"><a href="#/product-model">{format!("{price}/month website + active marketing")}</a><a href="#/refer"><Icon name="share"/>"Refer an investor"</a></div>
-                    </div>
-                    <GlobalMap/>
-                </div>
-                <div class="entrance-metrics">
-                    <a href="#/markets"><strong>{MARKETS.len()}</strong><span>"Target "<br/>"markets"</span></a>
-                    <a href="#/miami-pilot"><strong>"90"<small>"d"</small></strong><span>"Proposed "<br/>"Miami pilot"</span></a>
-                    <a href="#/capital-plan"><strong>"12"</strong><span>"Months of "<br/>"execution"</span></a>
-                    <a class="entrance-gap" href="#/funding-request"><strong>{cap}</strong><span>"Total "<br/>"investment cap"</span></a>
-                </div>
-            </div>
-        </section>
-    }
-}
-
-#[component]
 pub fn FundingRequest() -> impl IntoView {
     let summary = Memo::new(|_| current_summary());
     let cap = usd(assumptions().investment_cap);
@@ -195,6 +166,6 @@ pub fn FundingRequest() -> impl IntoView {
         <div class="request-facts"><div><h2>"What the money buys"</h2><p>{move||format!("{} in modeled operating spend covers a US-based search and advertising team, campaign assets, merchant onboarding and local market validation.",usd(summary.get().total_spend))}</p></div>
         <div><h2>"Day 90 in Miami"</h2><p>{move||format!("The first 90 days allocate {} to recruit businesses, verify their listings and count qualified inquiries. Track paid orders and renewals separately for merchants who opt in.",usd(summary.get().pilot_spend))}</p></div>
         <div><h2>"Milestone at month 12"</h2><p>{move||summary.get().milestone}</p></div></div>
-        <div class="request-end"><div><h2>"Investment terms"</h2><p>"The founder still needs to confirm the investment instrument, terms and investor contact."</p></div><div class="referral-actions"><a class="button plain" href="#/evidence">"Review evidence"</a><a class="button gold" href="#/refer">"Refer an investor"</a></div></div>
+        <div class="request-end"><div><h2>"Investment terms"</h2><p>"Discuss the proposed funding schedule and the investment instrument and terms with the founder."</p></div><div class="referral-actions"><a class="button plain" href="#/evidence">"Review evidence"</a><a class="button gold" href="#/conversation">"Prepare an investor discussion"</a></div></div>
     </article>}
 }

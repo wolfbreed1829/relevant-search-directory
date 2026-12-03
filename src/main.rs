@@ -1,7 +1,10 @@
 mod atlas;
+mod conversation;
 mod finance;
 mod icons;
+mod merchant_example;
 mod overview;
+mod pitch;
 mod playbook;
 mod referral;
 mod sections;
@@ -31,6 +34,7 @@ fn page_title(slug: &str) -> &str {
         "brief" => "Investor brief",
         "investor" => "Investor introduction",
         "refer" => "Refer an investor",
+        "conversation" => "Investor discussion",
         "funding-request" => "Funding request",
         _ => overview::DISTRICTS
             .iter()
@@ -112,18 +116,18 @@ fn GuideNav(index: usize, #[prop(default = false)] bottom: bool) -> impl IntoVie
     let (next, label) = GUIDE
         .get(index + 1)
         .copied()
-        .unwrap_or(("", "Return to overview"));
-    let url = if next.is_empty() {
-        "#/".to_string()
+        .unwrap_or(("conversation", "Prepare an investor discussion"));
+    let url = if index + 1 == GUIDE.len() {
+        format!("#/{next}")
     } else {
         format!("#/guide/{next}")
     };
     if bottom {
-        view!{<div class="guide-bottom"><div><small>"Guided investment case"</small><h3>{if index+1==GUIDE.len(){"Investment case complete"}else{"Continue the investment case"}}</h3></div><a class="button gold" href=url>{label}</a></div>}.into_any()
+        view!{<div class="guide-bottom"><div><small>"Guided investment case"</small><h3>{if index+1==GUIDE.len(){"Discuss the funding decision"}else{"Continue the investment case"}}</h3></div><a class="button gold" href=url>{label}</a></div>}.into_any()
     } else {
         view!{<section class="guide-strip" aria-label="Guided investment case"><div class="wrap guide-inner"><div class="guide-current"><Icon name="play"/><span>"Investment case"<small>{format!("Step {} of {}",index+1,GUIDE.len())}</small></span></div>
         <nav class="guide-dots" aria-label="Guided journey steps">{GUIDE.iter().enumerate().map(|(i,(s,t))|view!{<a href=format!("#/guide/{s}") class:done=i<index class:current=i==index aria-current=if i==index {Some("step")} else {None} aria-label=format!("Step {}: {}",i+1,t) title=*t></a>}).collect_view()}</nav>
-        <div class="guide-controls">{(index>0).then(||view!{<a href=format!("#/guide/{}",GUIDE[index-1].0)>"Back"</a>})}<a class="guide-next" href=url>{if index+1==GUIDE.len(){"Finish guide"}else{"Next step"}}</a></div></div></section>}.into_any()
+        <div class="guide-controls">{(index>0).then(||view!{<a href=format!("#/guide/{}",GUIDE[index-1].0)>"Back"</a>})}<a class="guide-next" href=url>{if index+1==GUIDE.len(){"Discuss the pilot"}else{"Next step"}}</a></div></div></section>}.into_any()
     }
 }
 
@@ -189,7 +193,10 @@ fn App() -> impl IntoView {
     view! {<div class="atlas-shell" class:still=move||still.get()><a class="skip-link" href="#main-content" on:click=move|e|{e.prevent_default();if let Some(el)=document().get_element_by_id("main-content").and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok()){let _=el.focus();}}>"Skip to content"</a><Header slug=slug still=still/>
     {move||guide.get().map(|i|view!{<GuideNav index=i/>})}
     <main id="main-content" tabindex="-1">{move||{let s=slug.get();
-        if s.is_empty()||s=="overview"{return view!{<overview::Overview/>}.into_any()}
+        if s.is_empty()||s=="overview"||s=="investor"{
+            let investor=s=="investor";
+            return view!{<pitch::InvestorPitch investor=investor/>}.into_any()
+        }
         if s=="atlas"{let selected=Signal::derive(move || path.get().split('/').nth(1).unwrap_or("product-model").to_owned());return view!{<div class="wrap atlas-frame"><atlas::Atlas selected_slug=selected/></div>}.into_any()}
         let title=page_title(&s).to_string();
         let content=match s.as_str(){
@@ -206,7 +213,7 @@ fn App() -> impl IntoView {
             "economics"=>view!{<finance::Economics/>}.into_any(),
             "funding-request"=>view!{<overview::FundingRequest/>}.into_any(),
             "evidence"=>view!{<sections::Evidence/>}.into_any(),
-            "investor"=>view!{<referral::InvestorIntroduction/>}.into_any(),
+            "conversation"=>view!{<conversation::InvestorConversation/>}.into_any(),
             "refer"=>view!{<referral::Referral/>}.into_any(),
             "brief"=>view!{<sections::InvestorBrief/>}.into_any(),
             _=>view!{<section><h1>"This atlas section is unavailable"</h1><a class="text-link" href="#/">"Return to the overview"</a></section>}.into_any(),
@@ -214,7 +221,7 @@ fn App() -> impl IntoView {
         view!{<div class="wrap detail-wrap"><DetailBar title=title/>{content}
             {move||guide.get().map(|i|view!{<GuideNav index=i bottom=true/>})}</div>}.into_any()
     }}</main>
-    <footer class="site-footer"><div class="wrap footer-inner"><span>"Relevant Search Directory Investment Atlas"</span><nav aria-label="Investor resources"><a href="#/economics">"Economics"</a><a href="#/funding-request">"Funding request"</a><a href="#/evidence">"Sources & assumptions"</a><a href="#/brief">"Investor brief"</a><a href="#/refer">"Refer an investor"</a></nav></div></footer></div>}
+    <footer class="site-footer"><div class="wrap footer-inner"><span>"Relevant Search Directory Investment Atlas"</span><nav aria-label="Investor resources"><a href="#/economics">"Economics"</a><a href="#/funding-request">"Funding request"</a><a href="#/evidence">"Sources & assumptions"</a><a href="#/brief">"Investor brief"</a><a href="#/conversation">"Investor discussion"</a><a href="#/refer">"Refer an investor"</a></nav></div></footer></div>}
 }
 
 fn main() {

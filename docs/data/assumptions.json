@@ -11,7 +11,7 @@
     "model": "Economics costs are monthly USD totals across selected inventory. Gross includes proposed sponsored placements and the founder-supplied $100 monthly website and active marketing package available at any rank. Subscriber quantities are illustrative. Package service scope and fulfillment costs need confirmation. Direct costs include media, merchant outreach, package fulfillment and other direct service. Burn is shared staffing plus other overhead minus contribution, floored at zero. The illustrative traffic funnel allocates the sponsored share equally across filled advertiser positions, with one distinct merchant per filled position. Renewals use gross profit on a booked job.",
     "editing": "The application reads data/assumptions.json on each page load. Edit this deployed file and reload the atlas to apply changes. Keep the source copy in sync for later builds. In-page scenario edits apply to the current visit. Keep stable spending-line IDs, the three scenario columns and twelve collection entries. Set investor_inquiry_recipient to null for preview, or to a founder-confirmed email address to enable email drafts."
   },
-  "investor_inquiry_recipient": null,
+  "investor_inquiry_recipient": "thomas@relevantsearchmedia.com",
   "investment_cap": 100000,
   "free_listing_months": 6,
   "fx_date": "2026-12-02",

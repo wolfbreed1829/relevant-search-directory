@@ -3,6 +3,7 @@ use leptos::prelude::*;
 #[component]
 pub fn Icon(name: &'static str) -> impl IntoView {
     let paths = match name {
+        "arrow" => r#"<path d="M4 12h15m-6-6 6 6-6 6"/>"#,
         "compass" => r#"<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/>"#,
         "globe" => {
             r#"<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18m-16-5h14M5 17h14"/>"#
