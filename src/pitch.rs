@@ -43,6 +43,7 @@ fn CapitalPreview() -> impl IntoView {
 pub fn InvestorPitch(#[prop(default = false)] investor: bool) -> impl IntoView {
     let cfg = assumptions();
     let cap = usd(cfg.investment_cap);
+    let pilot = usd(base_summary().pilot_spend);
     let months = cfg.free_listing_months;
     let recipient = crate::sections::configured_recipient();
     view! {
@@ -50,17 +51,21 @@ pub fn InvestorPitch(#[prop(default = false)] investor: bool) -> impl IntoView {
             <section class="pitch-hero" aria-labelledby="pitch-title">
                 <div class="pitch-hero-copy">
                     <span class="pitch-label pitch-edition">"Relevant Search Directory / Investment atlas"</span>
-                    <h1 id="pitch-title">"Who can take"<br/><em>"the job?"</em></h1>
-                    <p>"A Miami homeowner with a leaking pipe needs a plumber who serves their block and answers the phone. Relevant Search Directory would put that information in one place."</p>
+                    <h1 id="pitch-title">{if investor {"Local search,"} else {"Who can take"}}<br/><em>{if investor {"city by city."} else {"the job?"}}</em></h1>
+                    <p>{if investor {
+                        format!("The first test starts with Miami plumbers. Can homeowners reach someone who serves their address, and do those calls turn into booked work? A proposed {pilot}, 90-day pilot within a {cap} investment cap would give the US-based team evidence for choosing its next city.")
+                    } else {
+                        "A Miami homeowner with a leaking pipe needs a plumber who serves their block and answers the phone. Relevant Search Directory would put that information in one place.".to_owned()
+                    }}</p>
                     <div class="pitch-actions">
-                        <a class="pitch-primary" href="#/guide/product-model">"Follow the investment case"<Icon name="arrow"/></a>
+                        <a class="pitch-primary" href=if investor {"#/miami-pilot"} else {"#/guide/product-model"}>{if investor {"Explore the Miami pilot"} else {"Follow the investment case"}}<Icon name="arrow"/></a>
                         {if investor {
                             view!{<a class="pitch-secondary" href="#/brief"><Icon name="book"/>"Read the brief"</a>}.into_any()
                         } else {
                             view!{<a class="pitch-secondary" href="#/atlas"><Icon name="map"/>"Enter the atlas"</a>}.into_any()
                         }}
                     </div>
-                    {investor.then(||view!{<a class="pitch-hero-contact" href="#/conversation">"Discuss the pilot with the founder"<Icon name="arrow"/></a>})}
+                    {investor.then(||view!{<a class="pitch-hero-contact" href="#/markets">"Explore the global market plans"<Icon name="arrow"/></a>})}
                 </div>
                 <figure class="pitch-photo">
                     <img src="assets/miami-service.webp" fetchpriority="high" alt="Illustration of a plumber checking a phone beside a service van in South Florida at dusk."/>
@@ -86,14 +91,22 @@ pub fn InvestorPitch(#[prop(default = false)] investor: bool) -> impl IntoView {
                 <div class="pitch-world-copy"><span class="pitch-label">"Expansion plan"</span>
                     <h2 id="pitch-world-title">"Where could the model repeat?"</h2>
                     <p>"The US and Canada form the first wave. Nine more countries have city-level test plans. The founder in India would use the Miami results to decide where a US-based team should spend next."</p>
-                    <p class="pitch-world-example">"In Dubai, the proposed test is AC repair. In Singapore, it is air-con servicing in Tampines. Each test begins by finding operators who serve the area and respond to an inquiry."</p>
+                    <p class="pitch-world-example">{if investor {
+                        "For AC repair in Dubai or Cairo, a local reviewer would check which districts a technician serves. For air-con servicing in Tampines, Singapore, the team would verify the blocks served before paying for traffic."
+                    } else {
+                        "In Dubai, the proposed test is AC repair. In Singapore, it is air-con servicing in Tampines. Each test begins by finding operators who serve the area and respond to an inquiry."
+                    }}</p>
                     <a class="pitch-text-link" href="#/atlas"><Icon name="map"/>"Explore the six-district atlas"</a>
                 </div>
                 <GlobalMap/>
             </section>
             <section class="pitch-close" aria-labelledby="pitch-close-title">
-                <div><span class="pitch-label">"Investor discussion"</span><h2 id="pitch-close-title">"Review the Miami pilot with the founder."</h2>
-                <p>"Start with the 90-day budget, the merchant offer and the evidence you would need before funding a second city."</p></div>
+                <div><span class="pitch-label">"Investor discussion"</span><h2 id="pitch-close-title">{if investor {"Review the pilot with Thomas."} else {"Review the Miami pilot with the founder."}}</h2>
+                <p>{if investor {
+                    "Would you have 20 minutes to discuss the Miami budget with Thomas and the evidence you would want before funding a second city?"
+                } else {
+                    "Start with the 90-day budget, the merchant offer and the evidence you would need before funding a second city."
+                }}</p></div>
                 <div class="pitch-close-actions"><a class="pitch-primary" href="#/conversation">"Start the conversation"<Icon name="arrow"/></a>
                 {recipient.map(|address|{
                     let href=format!("mailto:{address}?subject=Relevant%20Search%20Directory%20investor%20discussion");
